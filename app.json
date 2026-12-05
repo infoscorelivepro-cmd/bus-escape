@@ -9,10 +9,10 @@
     "backgroundColor": "#0B0E17",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.busescape.game"
+      "bundleIdentifier": "com.montescuro.busescape"
     },
     "android": {
-      "package": "com.busescape.game",
+      "package": "com.montescuro.busescape",
       "adaptiveIcon": {
         "backgroundColor": "#0B0E17",
         "foregroundImage": "./assets/adaptive-icon.png"
@@ -28,6 +28,12 @@
           "backgroundColor": "#0B0E17"
         }
       ]
-    ]
+    ],
+    "owner": "maxnapol17",
+    "extra": {
+      "eas": {
+        "projectId": "5f72a8c0-ca1d-459d-b7fa-c926ea01689c"
+      }
+    }
   }
 }
