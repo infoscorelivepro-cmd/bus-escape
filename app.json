@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Bus Escape",
+    "slug": "bus-escape",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0E17",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.busescape.game"
+    },
+    "android": {
+      "package": "com.busescape.game",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0E17",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B0E17"
+        }
+      ]
+    ]
+  }
+}
