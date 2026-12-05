@@ -2,7 +2,7 @@
 // parcheggio aspettano qui i passeggeri del loro colore.
 import React, { memo, useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import BusArt from '../art/BusArt';
+import Vehicle3D from '../art/Vehicle3D';
 import { C } from '../../theme';
 import { GemIcon } from '../art/Icons';
 
@@ -30,7 +30,7 @@ function BayVehicle({ bay, width }) {
       }}
     >
       <View style={{ width: cell, height: h }}>
-        <BusArt dir="up" len={bay.len} cell={cell} color={bay.color} pad={cell * 0.04} showArrow={false} />
+        <Vehicle3D dir="up" len={bay.len} cell={cell} color={bay.color} />
       </View>
       <View style={styles.fill}>
         <Text style={styles.fillText}>{bay.filled}/{bay.cap}</Text>
@@ -54,7 +54,7 @@ function Leaving({ item, width, onDone }) {
       ]}
     >
       <View style={{ width: cell, height: cell * item.bay.len }}>
-        <BusArt dir="up" len={item.bay.len} cell={cell} color={item.bay.color} pad={cell * 0.04} showArrow={false} />
+        <Vehicle3D dir="up" len={item.bay.len} cell={cell} color={item.bay.color} />
       </View>
     </Animated.View>
   );
@@ -101,11 +101,11 @@ function Bays({ bays, unlocked, max, width, leaving, onLeft, onUnlock, shake, un
 export default memo(Bays);
 
 const styles = StyleSheet.create({
-  road: { height: 128, backgroundColor: C.road, borderTopWidth: 4, borderBottomWidth: 4, borderColor: '#8D98AE' },
+  road: { height: 136, backgroundColor: C.road, borderTopWidth: 4, borderBottomWidth: 4, borderColor: '#8D98AE' },
   dashes: { position: 'absolute', bottom: 6, left: 0, right: 0, flexDirection: 'row', gap: 12, paddingLeft: 6 },
   dash: { width: 16, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.55)' },
   row: { flexDirection: 'row', flex: 1 },
-  slot: { alignItems: 'center', paddingTop: 6 },
+  slot: { alignItems: 'center', paddingTop: 20 },
   slotMark: {
     position: 'absolute',
     top: 6,

@@ -9,7 +9,7 @@ import Backdrop from '../components/art/Backdrop';
 import { BackIcon, BulbIcon, CoinIcon, GemIcon, PlayAdIcon, StarIcon, UndoIcon } from '../components/art/Icons';
 import { Counter, GoldButton, Sheet } from '../components/UI';
 import { C } from '../theme';
-import { t } from '../i18n';
+import { lang, t } from '../i18n';
 import { getLevel } from '../game/levels';
 import { hint as lotHint, freeBuses, probe } from '../game/engine';
 import { MAX_BAYS, boardStep, freeBay, isStuck, neededColors, park } from '../game/station';
@@ -248,7 +248,7 @@ export default function GameScreen({ levelNumber, save, onHome, onWin, onNextLev
         <Counter icon={<GemIcon />} value={save.gems} color={C.gem} onPress={openShop} />
       </View>
 
-      <Station width={winWidth} queue={queue} label={t('station')} remainingLabel={t('left')} />
+      <Station width={winWidth} queue={queue} lang={lang} remainingLabel={t('left')} />
       <Bays
         bays={bays}
         unlocked={unlocked}

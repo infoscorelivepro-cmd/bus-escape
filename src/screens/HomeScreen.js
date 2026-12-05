@@ -2,7 +2,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { C } from '../theme';
-import BusArt from '../components/art/BusArt';
+import Vehicle3D from '../components/art/Vehicle3D';
 import Backdrop, { SkylineStrip } from '../components/art/Backdrop';
 import { CartIcon, CoinIcon, GearIcon, GemIcon, NoAdsIcon } from '../components/art/Icons';
 import { t } from '../i18n';
@@ -26,7 +26,7 @@ function RoadBus({ color, lane, delay, duration, reverse, cell, len, width }) {
   const translateX = x.interpolate({ inputRange: [0, 1], outputRange: reverse ? [width + 20, -span] : [-span, width + 20] });
   return (
     <Animated.View style={{ position: 'absolute', left: 0, top: lane, width: len * cell, height: cell, transform: [{ translateX }] }}>
-      <BusArt dir={reverse ? 'left' : 'right'} len={len} cell={cell} color={color} pad={cell * 0.06} showArrow={false} />
+      <Vehicle3D dir={reverse ? 'left' : 'right'} len={len} cell={cell} color={color} />
     </Animated.View>
   );
 }

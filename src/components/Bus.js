@@ -6,7 +6,7 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } f
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { C } from '../theme';
 import { DIRS, isHorizontal } from '../game/engine';
-import BusArt from './art/BusArt';
+import Vehicle3D from './art/Vehicle3D';
 
 const EASE_LAUNCH = Easing.bezier(0.55, 0, 0.85, 0.35); // parte piano e accelera
 const EASE_OUT = Easing.bezier(0.2, 0.8, 0.3, 1);
@@ -120,7 +120,7 @@ const Bus = forwardRef(function Bus({ bus, cell, travel, exited, highlight, sele
         style={({ pressed }) => [styles.body, { opacity: pressed ? 0.88 : 1 }]}
         hitSlop={4}
       >
-        <BusArt dir={bus.dir} len={bus.len} cell={cell} pad={pad} color={bus.color} />
+        <Vehicle3D dir={bus.dir} len={bus.len} cell={cell} pad={pad} color={bus.color} />
         {selectable ? <View pointerEvents="none" style={[styles.selectable, { borderRadius: cell * 0.22 }]} /> : null}
       </Pressable>
     </Animated.View>

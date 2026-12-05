@@ -45,7 +45,7 @@ const Board = forwardRef(function Board(
     <View style={[styles.frame, { width: W * cell + 16, height: H * cell + 16 }]}>
       <View style={{ width: W * cell, height: H * cell }}>
         {lot}
-        {buses.map((b) => (
+        {[...buses].sort((a, b) => (a.y + (isHorizontal(a.dir) ? 1 : a.len)) - (b.y + (isHorizontal(b.dir) ? 1 : b.len))).map((b) => (
           <Bus
             key={`${levelKey}-${b.id}`}
             ref={(r) => { busRefs.current[b.id] = r; }}
