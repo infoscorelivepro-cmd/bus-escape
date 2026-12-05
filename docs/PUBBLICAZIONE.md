@@ -4,58 +4,45 @@ Questa cartella aggiunge **moduli pronti** che non toccano `App.js`.
 Finché non inserisci ID e chiavi reali, tutto gira con gli **annunci di test di Google**
 e lo shop resta simulato.
 
-## 1. Dipendenze
+## 1. Provare il gioco
 
 ```bash
-npx expo install react-native-google-mobile-ads react-native-purchases expo-audio expo-haptics expo-dev-client @react-native-async-storage/async-storage
-npm install -g eas-cli
+npm install
+npx expo start          # Expo Go: gioco completo, pubblicità e acquisti simulati
+npx expo start --web    # anteprima nel browser
+npm test                # verifica che tutti i livelli siano risolvibili
 ```
 
-> AdMob e RevenueCat sono moduli nativi: **non funzionano in Expo Go**.
-> Per provarli serve una development build: `eas build --profile development --platform android`.
+Per gli annunci veri (di test) e gli acquisti serve una development build:
 
-## 2. File aggiunti
+```bash
+npm install -g eas-cli
+eas login
+eas build --profile development --platform android
+```
+
+## 2. Dove sta cosa
 
 | File | A cosa serve |
 |---|---|
-| `lib/config.js` | Legge tutti gli ID dalle variabili d'ambiente; ricade sugli ID di test |
-| `lib/AdMobService.js` | Consenso GDPR (UMP), init, interstitial ogni 3 livelli, rewarded |
-| `lib/AdViews.js` | `<GameBanner />` (Home + Game) e `<HomeNativeAd />` (Home) |
-| `lib/PurchaseService.js` | RevenueCat: Remove Ads, pacchetti gemme, ripristino acquisti |
-| `lib/SoundService.js` + `assets/sounds/` | 9 effetti sonori + vibrazione, con preferenze salvate |
-| `app.config.js` | Plugin AdMob/expo-audio, bundle ID, ID letti dall'ambiente |
-| `eas.json` | Profili `development`, `preview` (APK), `production` |
-| `.env.example` | Elenco di tutte le variabili da compilare |
+| `App.js` | Avvio, salvataggio, economia (monete, gemme, potenziamenti), negozio |
+| `src/game/engine.js` | Regole: movimento, blocchi, risolvibilità, suggerimenti |
+| `src/game/generator.js` | Generatore di livelli sempre risolvibili |
+| `src/levels/curated.json` | I 20 livelli iniziali (rigenerabili con `npm run levels`) |
+| `src/screens/` | Home, gioco, negozio, impostazioni |
+| `src/components/` | Griglia, bus animati, particelle, pulsanti |
+| `lib/AdMobService.js`, `lib/AdViews.js` | AdMob: consenso GDPR, banner, native, interstitial ogni 3 livelli, rewarded |
+| `lib/PurchaseService.js` | RevenueCat: Remove Ads, gemme, ripristino acquisti |
+| `lib/SoundService.js` | Suoni e vibrazione |
+| `app.config.js`, `eas.json`, `.env.example` | Configurazione build e ID |
 
-## 3. Integrazione in App.js (da fare quando il codice è nel repo)
+## 3. Come funziona la monetizzazione nel gioco
 
-```js
-import AdMobService from './lib/AdMobService';
-import PurchaseService from './lib/PurchaseService';
-import SoundService from './lib/SoundService';
-import { GameBanner, HomeNativeAd } from './lib/AdViews';
-
-// all'avvio, dopo aver caricato il salvataggio
-const { noAds } = await PurchaseService.init();
-await AdMobService.init({ adsRemoved: noAds || savedNoAds });
-PurchaseService.onNoAdsChange((v) => { AdMobService.setAdsRemoved(v); setNoAds(v); });
-await SoundService.init();
-
-// fine livello
-SoundService.play('win');
-await AdMobService.onLevelComplete(); // interstitial ogni 3 livelli
-
-// pulsante "+3 mosse"
-if (await AdMobService.showRewarded()) { addMoves(3); addCoins(20); SoundService.play('reward'); }
-
-// shop
-const packs = await PurchaseService.getRemoveAdsPackages(); // prezzi localizzati dallo store
-const res = await PurchaseService.buy(packs[0]);
-await PurchaseService.restore(); // pulsante "Ripristina acquisti", obbligatorio per Apple
-```
-
-Nelle impostazioni serve anche un pulsante **Privacy** che chiama
-`AdMobService.showPrivacyOptions()` (obbligatorio in UE).
+- **Banner**: in fondo a Home e Gioco. **Native**: nella Home.
+- **Interstitial**: ogni 3 livelli completati (minimo 60 secondi tra due), quando premi Avanti.
+- **Rewarded**: pulsante "+3 mosse" (dà anche 10 monete) e nella schermata "Mosse finite".
+- **Remove Ads**: toglie banner, native e interstitial; i video premio restano (li sceglie il giocatore).
+- Senza chiavi RevenueCat, in sviluppo lo shop simula gli acquisti; in produzione mostra "non disponibile".
 
 ## 4. Cosa serve da te
 
