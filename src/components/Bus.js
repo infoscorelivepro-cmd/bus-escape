@@ -4,8 +4,9 @@
 //  - suggerimento: pulsazione dorata
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
-import { BUS_COLORS, C } from '../theme';
+import { C } from '../theme';
 import { DIRS, isHorizontal } from '../game/engine';
+import Vehicle3D from './art/Vehicle3D';
 
 const EASE_LAUNCH = Easing.bezier(0.55, 0, 0.85, 0.35); // parte piano e accelera
 const EASE_OUT = Easing.bezier(0.2, 0.8, 0.3, 1);
@@ -95,8 +96,7 @@ const Bus = forwardRef(function Bus({ bus, cell, travel, exited, highlight, sele
   const pad = cell * 0.07;
   const w = (horizontal ? bus.len : 1) * cell - pad * 2;
   const h = (horizontal ? 1 : bus.len) * cell - pad * 2;
-  const [body, roof] = BUS_COLORS[bus.color] || BUS_COLORS.blue;
-
+  
   // Spostamento lungo l'asse di marcia (+ eventuale tremolio quando viene urtato).
   const along = Animated.add(move, shake.interpolate({ inputRange: [-1, 1], outputRange: [-cell * 0.07, cell * 0.07] }));
   const glowOpacity = pulse.interpolate({ inputRange: [0, 1], outputRange: [0.15, 0.9] });
@@ -107,12 +107,6 @@ const Bus = forwardRef(function Bus({ bus, cell, travel, exited, highlight, sele
     horizontal ? { scaleX: squash } : { scaleY: squash },
   ];
 
-  // Finestrini: uno per cella, sul lato lungo.
-  const windows = [];
-  for (let i = 0; i < bus.len; i++) windows.push(i);
-  const arrowSize = cell * 0.22;
-  const rot = { up: '0deg', right: '90deg', down: '180deg', left: '270deg' }[bus.dir];
-
   return (
     <Animated.View
       style={[
@@ -120,37 +114,14 @@ const Bus = forwardRef(function Bus({ bus, cell, travel, exited, highlight, sele
         { left: bus.x * cell + pad, top: bus.y * cell + pad, width: w, height: h, transform },
       ]}
     >
-      {highlight ? <Animated.View style={[styles.glow, { borderRadius: cell * 0.28, opacity: glowOpacity }]} /> : null}
+      {highlight ? <Animated.View style={[styles.glow, { borderRadius: cell * 0.26, opacity: glowOpacity }]} /> : null}
       <Pressable
         onPress={() => onPress?.(bus)}
-        style={({ pressed }) => [
-          styles.body,
-          { backgroundColor: body, borderBottomColor: roof, borderRadius: cell * 0.24, opacity: pressed ? 0.85 : 1 },
-          selectable && styles.selectable,
-        ]}
+        style={({ pressed }) => [styles.body, { opacity: pressed ? 0.88 : 1 }]}
         hitSlop={4}
       >
-        <View style={[styles.roof, { backgroundColor: roof, borderRadius: cell * 0.18 }, horizontal ? { top: h * 0.14, bottom: h * 0.3, left: w * 0.08, right: w * 0.08 } : { left: w * 0.14, right: w * 0.3, top: h * 0.08, bottom: h * 0.08 }]} />
-        <View style={[styles.windows, horizontal ? { flexDirection: 'row', top: h * 0.2, height: h * 0.26, left: w * 0.12, right: w * 0.12 } : { flexDirection: 'column', left: w * 0.2, width: w * 0.26, top: h * 0.12, bottom: h * 0.12 }]}>
-          {windows.map((i) => (
-            <View key={i} style={[styles.window, { margin: cell * 0.04, borderRadius: cell * 0.06 }]} />
-          ))}
-        </View>
-        <View style={[styles.arrowBadge, { width: cell * 0.46, height: cell * 0.46, borderRadius: cell * 0.23 }]}>
-          <View
-            style={{
-              width: 0,
-              height: 0,
-              borderLeftWidth: arrowSize * 0.75,
-              borderRightWidth: arrowSize * 0.75,
-              borderBottomWidth: arrowSize,
-              borderLeftColor: 'transparent',
-              borderRightColor: 'transparent',
-              borderBottomColor: roof,
-              transform: [{ rotate: rot }],
-            }}
-          />
-        </View>
+        <Vehicle3D dir={bus.dir} len={bus.len} cell={cell} pad={pad} color={bus.color} />
+        {selectable ? <View pointerEvents="none" style={[styles.selectable, { borderRadius: cell * 0.22 }]} /> : null}
       </Pressable>
     </Animated.View>
   );
@@ -162,35 +133,17 @@ const styles = StyleSheet.create({
   wrap: { position: 'absolute' },
   glow: {
     position: 'absolute',
-    left: -5,
-    right: -5,
-    top: -5,
-    bottom: -5,
+    left: -6,
+    right: -6,
+    top: -6,
+    bottom: -6,
     borderWidth: 3,
     borderColor: C.gold,
+    backgroundColor: 'rgba(245,196,81,0.12)',
     shadowColor: C.gold,
     shadowOpacity: 0.9,
-    shadowRadius: 10,
+    shadowRadius: 12,
   },
-  body: {
-    flex: 1,
-    borderBottomWidth: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOpacity: 0.35,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 4,
-  },
-  selectable: { borderWidth: 2, borderColor: C.danger },
-  roof: { position: 'absolute', opacity: 0.35 },
-  windows: { position: 'absolute' },
-  window: { flex: 1, backgroundColor: 'rgba(220,240,255,0.85)' },
-  arrowBadge: {
-    backgroundColor: 'rgba(255,255,255,0.92)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  body: { flex: 1 },
+  selectable: { ...StyleSheet.absoluteFillObject, borderWidth: 3, borderColor: C.danger, borderStyle: 'dashed' },
 });

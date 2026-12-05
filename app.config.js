@@ -25,14 +25,14 @@ module.exports = ({ config }) => {
     name: config.name || 'Bus Escape',
     slug: config.slug || 'bus-escape',
     ios: {
-      bundleIdentifier: process.env.IOS_BUNDLE_ID || 'com.busescape.game',
+      bundleIdentifier: process.env.IOS_BUNDLE_ID || 'com.montescuro.busescape',
       buildNumber: '1',
       supportsTablet: true,
       ...config.ios,
       infoPlist: { ITSAppUsesNonExemptEncryption: false, ...(config.ios && config.ios.infoPlist) },
     },
     android: {
-      package: process.env.ANDROID_PACKAGE || 'com.busescape.game',
+      package: process.env.ANDROID_PACKAGE || 'com.montescuro.busescape',
       versionCode: 1,
       ...config.android,
     },

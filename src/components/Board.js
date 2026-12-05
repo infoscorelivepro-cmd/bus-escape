@@ -3,7 +3,8 @@ import React, { forwardRef, useImperativeHandle, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Bus from './Bus';
 import Particles from './Particles';
-import { BUS_COLORS, C } from '../theme';
+import { BUS_COLORS } from '../theme';
+import LotArt from './art/LotArt';
 import { DIRS, isHorizontal } from '../game/engine';
 
 const Board = forwardRef(function Board(
@@ -38,23 +39,13 @@ const Board = forwardRef(function Board(
 
   if (!(cell > 0)) return null;
 
-  const tiles = [];
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      tiles.push(
-        <View
-          key={`${x}-${y}`}
-          style={[styles.tile, { left: x * cell + 2, top: y * cell + 2, width: cell - 4, height: cell - 4, borderRadius: cell * 0.16 }]}
-        />
-      );
-    }
-  }
+  const lot = <LotArt W={W} H={H} cell={cell} />;
 
   return (
     <View style={[styles.frame, { width: W * cell + 16, height: H * cell + 16 }]}>
       <View style={{ width: W * cell, height: H * cell }}>
-        {tiles}
-        {buses.map((b) => (
+        {lot}
+        {[...buses].sort((a, b) => (a.y + (isHorizontal(a.dir) ? 1 : a.len)) - (b.y + (isHorizontal(b.dir) ? 1 : b.len))).map((b) => (
           <Bus
             key={`${levelKey}-${b.id}`}
             ref={(r) => { busRefs.current[b.id] = r; }}
@@ -79,16 +70,17 @@ export default Board;
 const styles = StyleSheet.create({
   frame: {
     padding: 8,
-    borderRadius: 22,
-    backgroundColor: C.road,
-    borderWidth: 1,
-    borderColor: 'rgba(245,196,81,0.25)',
+    borderRadius: 24,
+    backgroundColor: '#F4F7FB',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+    borderBottomWidth: 6,
+    borderBottomColor: '#AEBBCD',
+    shadowColor: '#1E2A44',
+    shadowOpacity: 0.18,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 10,
     overflow: 'visible',
-  },
-  tile: {
-    position: 'absolute',
-    backgroundColor: 'rgba(255,255,255,0.035)',
-    borderWidth: 1,
-    borderColor: C.roadLine,
   },
 });

@@ -20,7 +20,7 @@ export default function SettingsModal({ visible, onClose, onRestore }) {
       ].map(([key, icon, label]) => (
         <View key={key} style={ui.row}>
           <Text style={ui.rowText}>{icon} {label}</Text>
-          <Switch value={prefs[key]} onValueChange={() => toggle(key)} trackColor={{ true: C.gold, false: '#333A4D' }} thumbColor="#fff" />
+          <Switch value={prefs[key]} onValueChange={() => toggle(key)} trackColor={{ true: C.gold, false: '#C5D0DF' }} thumbColor="#fff" />
         </View>
       ))}
       <GoldButton small variant="dark" title={t('privacy')} onPress={() => AdMobService.showPrivacyOptions()} style={{ marginTop: 16 }} />
