@@ -1,30 +1,57 @@
 // Home "premium": sfondo notte, titolo oro, bus decorativi animati.
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
-import { C, BUS_COLORS } from '../theme';
+import { Animated, Easing, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { C } from '../theme';
+import BusArt from '../components/art/BusArt';
+import Backdrop, { SkylineStrip } from '../components/art/Backdrop';
+import { CartIcon, CoinIcon, GearIcon, GemIcon, NoAdsIcon } from '../components/art/Icons';
 import { t } from '../i18n';
 import { Counter, GoldButton } from '../components/UI';
 import { GameBanner, HomeNativeAd } from '../../lib/AdViews';
 
-function DriftingBus({ color, top, delay, duration, reverse, size }) {
+// Bus che percorre la strada della scena in loop.
+function RoadBus({ color, lane, delay, duration, reverse, cell, len, width }) {
   const x = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     const loop = Animated.loop(
-      Animated.timing(x, { toValue: 1, duration, delay, easing: Easing.linear, useNativeDriver: true })
+      Animated.sequence([
+        Animated.delay(delay),
+        Animated.timing(x, { toValue: 1, duration, easing: Easing.linear, useNativeDriver: true }),
+      ])
     );
     loop.start();
     return () => loop.stop();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const [body, roof] = BUS_COLORS[color];
-  const translateX = x.interpolate({ inputRange: [0, 1], outputRange: reverse ? [420, -160] : [-160, 420] });
+  const span = len * cell + 40;
+  const translateX = x.interpolate({ inputRange: [0, 1], outputRange: reverse ? [width + 20, -span] : [-span, width + 20] });
   return (
-    <Animated.View style={[styles.drift, { top, opacity: 0.18, transform: [{ translateX }] }]}>
-      <View style={{ width: size * 2.2, height: size, borderRadius: size * 0.25, backgroundColor: body, borderBottomWidth: 3, borderBottomColor: roof, flexDirection: 'row', padding: size * 0.18, gap: size * 0.12 }}>
-        {[0, 1, 2].map((i) => (
-          <View key={i} style={{ flex: 1, height: size * 0.32, borderRadius: 3, backgroundColor: 'rgba(220,240,255,0.85)' }} />
-        ))}
-      </View>
+    <Animated.View style={{ position: 'absolute', left: 0, top: lane, width: len * cell, height: cell, transform: [{ translateX }] }}>
+      <BusArt dir={reverse ? 'left' : 'right'} len={len} cell={cell} color={color} pad={cell * 0.06} showArrow={false} />
     </Animated.View>
+  );
+}
+
+function Hero({ width }) {
+  const cell = 46;
+  const roadTop = 110;
+  const laneH = 58;
+  const dashes = [];
+  for (let x = 0; x < width; x += 40) dashes.push(<View key={x} style={[styles.dash, { left: x, top: laneH - 2 }]} />);
+  return (
+    <View style={[styles.hero, { width }]}>
+      <View style={styles.skylineBox}>
+        <SkylineStrip width={width} />
+      </View>
+      <View style={[styles.road, { top: roadTop, height: laneH * 2 }]}>
+        <View style={styles.curbTop} />
+        {dashes}
+        <View style={styles.curbBottom} />
+      </View>
+      <RoadBus color="red" lane={roadTop + (laneH - cell) / 2} delay={0} duration={4200} cell={cell} len={3} width={width} />
+      <RoadBus color="yellow" lane={roadTop + (laneH - cell) / 2} delay={2100} duration={4200} cell={cell} len={2} width={width} />
+      <RoadBus color="blue" lane={roadTop + laneH + (laneH - cell) / 2} delay={700} duration={5000} reverse cell={cell} len={3} width={width} />
+      <RoadBus color="green" lane={roadTop + laneH + (laneH - cell) / 2} delay={3200} duration={5000} reverse cell={cell} len={2} width={width} />
+    </View>
   );
 }
 
@@ -41,39 +68,39 @@ export default function HomeScreen({ save, onPlay, onShop, onSettings, onRemoveA
     ).start();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const { width } = useWindowDimensions();
   const playScale = glow.interpolate({ inputRange: [0, 1], outputRange: [1, 1.04] });
 
   return (
     <View style={styles.root}>
-      <View style={styles.glowTop} />
-      <DriftingBus color="red" top="18%" delay={0} duration={9000} size={34} />
-      <DriftingBus color="blue" top="30%" delay={1500} duration={11000} reverse size={28} />
-      <DriftingBus color="yellow" top="62%" delay={800} duration={10000} size={30} />
+      <Backdrop width={width} />
 
       <View style={styles.topRow}>
-        <Counter icon="🪙" value={save.coins} onPress={onShop} />
-        <Counter icon="💎" value={save.gems} color={C.gem} onPress={onShop} />
+        <Counter icon={<CoinIcon />} value={save.coins} onPress={onShop} />
+        <Counter icon={<GemIcon />} value={save.gems} color={C.gem} onPress={onShop} />
       </View>
 
       <Animated.View style={[styles.titleBox, { transform: [{ scale: pop }] }]}>
         <Text style={styles.titleSmall}>BUS</Text>
         <Text style={styles.title}>ESCAPE</Text>
         <View style={styles.titleRule} />
-        <Text style={styles.tagline}>{t('tutorial')}</Text>
       </Animated.View>
+
+      <Hero width={width} />
+      <Text style={styles.tagline}>{t('tutorial')}</Text>
 
       <View style={styles.center}>
         <Animated.View style={{ transform: [{ scale: playScale }] }}>
           <GoldButton title={t('play')} subtitle={`${t('level')} ${save.level}`} onPress={onPlay} style={styles.play} />
         </Animated.View>
         <View style={styles.row}>
-          <GoldButton small variant="dark" icon="🛒" title={t('shop')} onPress={onShop} style={styles.flex} />
-          <GoldButton small variant="dark" icon="⚙️" title={t('settings')} onPress={onSettings} style={styles.flex} />
+          <GoldButton small variant="dark" icon={<CartIcon />} title={t('shop')} onPress={onShop} style={styles.flex} />
+          <GoldButton small variant="dark" icon={<GearIcon />} title={t('settings')} onPress={onSettings} style={styles.flex} />
         </View>
         {save.noAds ? (
           <Text style={styles.noAds}>{t('noAdsActive')}</Text>
         ) : (
-          <GoldButton small variant="ghost" icon="🚫" title={t('removeAds')} onPress={onRemoveAds} style={{ marginTop: 10 }} />
+          <GoldButton small variant="ghost" icon={<NoAdsIcon />} title={t('removeAds')} onPress={onRemoveAds} style={{ marginTop: 10 }} />
         )}
       </View>
 
@@ -87,30 +114,27 @@ export default function HomeScreen({ save, onPlay, onShop, onSettings, onRemoveA
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg, overflow: 'hidden' },
-  glowTop: {
-    position: 'absolute',
-    top: -180,
-    alignSelf: 'center',
-    width: 420,
-    height: 420,
-    borderRadius: 210,
-    backgroundColor: 'rgba(245,196,81,0.10)',
-  },
-  drift: { position: 'absolute', left: 0 },
-  topRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, padding: 14 },
-  titleBox: { alignItems: 'center', marginTop: 24 },
-  titleSmall: { color: C.text, fontSize: 26, fontWeight: '900', letterSpacing: 14 },
+  topRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, paddingHorizontal: 14, paddingTop: 10 },
+  titleBox: { alignItems: 'center', marginTop: 6 },
+  titleSmall: { color: C.text, fontSize: 24, fontWeight: '900', letterSpacing: 16, marginLeft: 16 },
   title: {
     color: C.gold,
-    fontSize: 58,
+    fontSize: 62,
     fontWeight: '900',
-    letterSpacing: 4,
-    textShadowColor: 'rgba(245,196,81,0.45)',
-    textShadowRadius: 18,
+    letterSpacing: 3,
+    marginTop: -6,
+    textShadowColor: '#8A5A00',
+    textShadowOffset: { width: 0, height: 4 },
+    textShadowRadius: 0,
   },
-  titleRule: { width: 120, height: 3, borderRadius: 2, backgroundColor: C.gold, marginTop: 4, opacity: 0.7 },
-  tagline: { color: C.sub, marginTop: 12, fontSize: 14 },
-  center: { flex: 1, justifyContent: 'center', paddingHorizontal: 32 },
+  hero: { height: 236, marginTop: 0 },
+  skylineBox: { position: 'absolute', left: 0, right: 0, top: -14, height: 124, overflow: 'hidden' },
+  road: { position: 'absolute', left: 0, right: 0, backgroundColor: '#272C3B' },
+  curbTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 4, backgroundColor: '#4A5269' },
+  curbBottom: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 4, backgroundColor: '#4A5269' },
+  dash: { position: 'absolute', width: 22, height: 4, borderRadius: 2, backgroundColor: 'rgba(245,196,81,0.7)' },
+  tagline: { color: C.sub, textAlign: 'center', fontSize: 15, marginTop: 6 },
+  center: { flex: 1, justifyContent: 'center', paddingHorizontal: 28, maxHeight: 300 },
   play: { alignSelf: 'stretch' },
   row: { flexDirection: 'row', gap: 10, marginTop: 14 },
   flex: { flex: 1 },
