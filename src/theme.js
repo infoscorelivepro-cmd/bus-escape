@@ -1,32 +1,33 @@
-// Palette "premium": fondo notte, accenti oro.
+// Palette "giorno": colori chiari e vivaci in stile cartone.
 export const C = {
-  bg: '#0B0E17',
-  bg2: '#121726',
-  card: '#171D2E',
-  cardHi: '#1F2740',
-  line: 'rgba(255,255,255,0.08)',
-  gold: '#F5C451',
-  goldDeep: '#C9952B',
-  goldText: '#1A1300',
-  text: '#FFFFFF',
-  sub: '#9AA3B8',
-  danger: '#FF5A5F',
-  success: '#3DDC97',
-  gem: '#4FD1FF',
-  road: '#1A2033',
-  roadLine: 'rgba(245,196,81,0.10)',
+  bg: '#CFE3F5',
+  bg2: '#E6EFF8',
+  card: '#FFFFFF',
+  cardHi: '#F2F6FC',
+  line: 'rgba(30,42,68,0.10)',
+  gold: '#FFC83D',
+  goldDeep: '#E09A10',
+  goldText: '#3A2600',
+  text: '#1E2A44',
+  sub: '#5D6B86',
+  danger: '#FF4D5A',
+  success: '#22C55E',
+  gem: '#1E9BE0',
+  road: '#5A6378',
+  roadLine: 'rgba(255,255,255,0.8)',
+  ink: '#1E2A44',
 };
 
-// Colori dei bus: [corpo, ombra/tetto]
+// Colori dei bus: [corpo, bordo/ombra]
 export const BUS_COLORS = {
-  red: ['#FF5A5F', '#C2353A'],
-  blue: ['#3D8BFF', '#245FC2'],
-  green: ['#3DDC97', '#1F9E68'],
-  yellow: ['#FFD23F', '#C99A12'],
-  purple: ['#A86BFF', '#7440C7'],
-  orange: ['#FF8A3D', '#C75E1A'],
-  teal: ['#2ED3C6', '#1B958B'],
-  pink: ['#FF6BB5', '#C43F83'],
+  red: ['#FF4D4D', '#C62828'],
+  blue: ['#2F80FF', '#1B54C0'],
+  green: ['#2ECC5B', '#1E9440'],
+  yellow: ['#FFC928', '#D19A00'],
+  purple: ['#A35CFF', '#6E35C7'],
+  orange: ['#FF8A1F', '#C85E05'],
+  teal: ['#22CFC0', '#14968B'],
+  pink: ['#FF5FAE', '#C4317A'],
 };
 
 export const R = { s: 10, m: 16, l: 24 };

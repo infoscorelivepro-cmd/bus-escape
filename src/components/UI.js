@@ -6,10 +6,10 @@ import { C } from '../theme';
 import SoundService from '../../lib/SoundService';
 
 const PALETTES = {
-  gold: { colors: ['#FFE08A', '#F5C451', '#E0A630'], border: '#A87414', fg: C.goldText },
-  dark: { colors: ['#2C365A', '#222A47'], border: '#141932', fg: C.text, ring: 'rgba(245,196,81,0.35)' },
-  green: { colors: ['#6CF0B6', '#3DDC97', '#25B577'], border: '#167A50', fg: '#04150D' },
-  ghost: { colors: ['transparent', 'transparent'], border: 'transparent', fg: C.sub, ring: 'rgba(255,255,255,0.15)' },
+  gold: { colors: ['#FFE27A', '#FFC83D', '#F5AE1C'], border: '#C98A0E', fg: C.goldText },
+  dark: { colors: ['#FFFFFF', '#EEF3FA'], border: '#B9C7DA', fg: C.ink, ring: '#FFFFFF' },
+  green: { colors: ['#7BEA9C', '#34D167', '#20B553'], border: '#16893D', fg: '#FFFFFF' },
+  ghost: { colors: ['transparent', 'transparent'], border: 'transparent', fg: C.sub, ring: 'rgba(30,42,68,0.18)' },
 };
 
 export function GoldButton({ title, subtitle, onPress, style, variant = 'gold', disabled, icon, small }) {
@@ -44,7 +44,7 @@ export function GoldButton({ title, subtitle, onPress, style, variant = 'gold', 
   );
 }
 
-export function Counter({ icon, value, color = C.gold, onPress }) {
+export function Counter({ icon, value, color = '#E09A10', onPress }) {
   return (
     <Pressable onPress={onPress} style={styles.counter} hitSlop={6}>
       {typeof icon === 'string' ? <Text style={styles.counterIcon}>{icon}</Text> : icon}
@@ -69,7 +69,7 @@ export function Sheet({ visible, onClose, title, children }) {
 }
 
 export const ui = StyleSheet.create({
-  sectionTitle: { color: C.gold, fontSize: 13, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 14, marginBottom: 8 },
+  sectionTitle: { color: '#2F80FF', fontSize: 13, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase', marginTop: 14, marginBottom: 8 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line },
   rowText: { color: C.text, fontSize: 16, fontWeight: '600' },
   rowSub: { color: C.sub, fontSize: 12, marginTop: 2 },
@@ -89,7 +89,9 @@ const styles = StyleSheet.create({
   counter: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(8,10,24,0.55)',
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 3,
+    borderBottomColor: '#B9C7DA',
     borderRadius: 20,
     paddingLeft: 6,
     paddingRight: 8,
@@ -101,14 +103,16 @@ const styles = StyleSheet.create({
   counterIcon: { fontSize: 15 },
   counterText: { fontSize: 15, fontWeight: '800', fontVariant: ['tabular-nums'] },
   plus: { color: C.goldText, backgroundColor: C.gold, borderRadius: 8, width: 16, height: 16, textAlign: 'center', fontSize: 12, fontWeight: '900', lineHeight: 16, overflow: 'hidden' },
-  overlay: { flex: 1, backgroundColor: 'rgba(3,5,10,0.72)', justifyContent: 'center', padding: 20 },
+  overlay: { flex: 1, backgroundColor: 'rgba(20,30,55,0.55)', justifyContent: 'center', padding: 20 },
   sheet: {
-    backgroundColor: '#1A2140',
+    backgroundColor: '#FFFFFF',
     borderRadius: 26,
     padding: 20,
     borderWidth: 1,
-    borderColor: 'rgba(245,196,81,0.3)',
+    borderColor: '#FFFFFF',
+    borderBottomWidth: 6,
+    borderBottomColor: '#B9C7DA',
     maxHeight: '88%',
   },
-  sheetTitle: { color: C.text, fontSize: 24, fontWeight: '900', textAlign: 'center', marginBottom: 6 },
+  sheetTitle: { color: C.ink, fontSize: 24, fontWeight: '900', textAlign: 'center', marginBottom: 6 },
 });

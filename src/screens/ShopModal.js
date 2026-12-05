@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { GoldButton, Sheet, ui } from '../components/UI';
 import { C } from '../theme';
+import { BulbIcon, CoinIcon, GemIcon, UndoIcon } from '../components/art/Icons';
 import { t } from '../i18n';
 import { PRICES } from '../state/storage';
 import PurchaseService from '../../lib/PurchaseService';
@@ -34,8 +35,8 @@ export default function ShopModal({ visible, onClose, save, actions }) {
   return (
     <Sheet visible={visible} onClose={onClose} title={t('shop')}>
       <View style={styles.balance}>
-        <Text style={styles.balanceText}>🪙 {save.coins}</Text>
-        <Text style={[styles.balanceText, { color: C.gem }]}>💎 {save.gems}</Text>
+        <View style={styles.bal}><CoinIcon size={22} /><Text style={styles.balanceText}>{save.coins}</Text></View>
+        <View style={styles.bal}><GemIcon size={22} /><Text style={[styles.balanceText, { color: C.gem }]}>{save.gems}</Text></View>
       </View>
       <ScrollView style={{ flexGrow: 0 }} showsVerticalScrollIndicator={false}>
         {!save.noAds ? (
@@ -44,7 +45,7 @@ export default function ShopModal({ visible, onClose, save, actions }) {
             <Text style={ui.rowSub}>{t('removeAdsSub')}</Text>
             {removeAds.map((p) => (
               <View key={p.id} style={ui.row}>
-                <Text style={ui.rowText}>🚫 {periodLabel(p.period)}</Text>
+                <Text style={ui.rowText}>{periodLabel(p.period)}</Text>
                 <GoldButton small title={p.price} onPress={() => actions.buyRemoveAds(p)} />
               </View>
             ))}
@@ -54,7 +55,7 @@ export default function ShopModal({ visible, onClose, save, actions }) {
         <Text style={ui.sectionTitle}>{t('gemPacks')}</Text>
         {gems.map((p) => (
           <View key={p.id} style={ui.row}>
-            <Text style={ui.rowText}>💎 {p.gems}</Text>
+            <View style={styles.bal}><GemIcon size={20} /><Text style={ui.rowText}>{p.gems}</Text></View>
             <GoldButton small title={p.price} onPress={() => actions.buyGems(p)} />
           </View>
         ))}
@@ -64,25 +65,25 @@ export default function ShopModal({ visible, onClose, save, actions }) {
         <Text style={ui.sectionTitle}>{t('coinPacks')}</Text>
         {PRICES.coinPacks.map((p) => (
           <View key={p.id} style={ui.row}>
-            <Text style={ui.rowText}>🪙 {p.coins}</Text>
-            <GoldButton small variant="dark" title={`💎 ${p.gems}`} onPress={() => actions.buyCoins(p)} />
+            <View style={styles.bal}><CoinIcon size={20} /><Text style={ui.rowText}>{p.coins}</Text></View>
+            <GoldButton small variant="dark" icon={<GemIcon size={16} />} title={`${p.gems}`} onPress={() => actions.buyCoins(p)} />
           </View>
         ))}
 
         <Text style={ui.sectionTitle}>{t('powerups')}</Text>
         {[
-          ['hint', '💡', t('hint')],
-          ['undo', '↩️', t('undo')],
-          ['remove', '🧲', t('remove')],
+          ['hint', <BulbIcon key="i" size={20} />, t('hint')],
+          ['undo', <UndoIcon key="i" size={20} color="#2F80FF" />, t('undo')],
+          ['bay', null, t('bay')],
         ].map(([key, icon, label]) => {
           const price = PRICES.powerups[key];
           return (
             <View key={key} style={ui.row}>
               <View>
-                <Text style={ui.rowText}>{icon} {label} ×{price.qty}</Text>
+                <View style={styles.bal}>{icon}<Text style={ui.rowText}>{label} ×{price.qty}</Text></View>
                 <Text style={ui.rowSub}>{save.powerups[key]} ✓</Text>
               </View>
-              <GoldButton small variant="dark" title={price.coins ? `🪙 ${price.coins}` : `💎 ${price.gems}`} onPress={() => actions.buyPowerup(key)} />
+              <GoldButton small variant="dark" icon={price.coins ? <CoinIcon size={16} /> : <GemIcon size={16} />} title={`${price.coins || price.gems}`} onPress={() => actions.buyPowerup(key)} />
             </View>
           );
         })}
@@ -96,5 +97,6 @@ export default function ShopModal({ visible, onClose, save, actions }) {
 
 const styles = StyleSheet.create({
   balance: { flexDirection: 'row', justifyContent: 'center', gap: 20, marginBottom: 4 },
-  balanceText: { color: C.gold, fontSize: 18, fontWeight: '900' },
+  bal: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  balanceText: { color: '#E09A10', fontSize: 18, fontWeight: '900' },
 });

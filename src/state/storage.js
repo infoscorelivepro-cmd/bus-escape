@@ -1,14 +1,14 @@
 // Salvataggio automatico di livello, monete, gemme, potenziamenti e stato no-ads.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const KEY = 'busescape:save:v1';
+const KEY = 'busescape:save:v2';
 
 export const DEFAULT_SAVE = {
   level: 1,
   coins: 150,
   gems: 5,
   noAds: false,
-  powerups: { hint: 3, undo: 3, remove: 1 },
+  powerups: { hint: 3, undo: 3, bay: 1 },
   levelsPlayed: 0,
 };
 
@@ -37,7 +37,7 @@ export const PRICES = {
   powerups: {
     hint: { coins: 60, qty: 3 },
     undo: { coins: 40, qty: 3 },
-    remove: { gems: 5, qty: 1 },
+    bay: { gems: 5, qty: 1 },
   },
   continueGems: 5,
   coinPacks: [
@@ -58,7 +58,7 @@ export const PRICES = {
 
 export const REWARDS = {
   levelCoins: 20,
-  perMoveLeft: 3,
+  perStar: 10,
   gemEveryNLevels: 5,
   rewardedCoins: 10,
 };

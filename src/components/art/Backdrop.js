@@ -1,9 +1,11 @@
-// Sfondo comune: cielo notturno sfumato, luci della città e skyline.
+// Sfondo comune: cielo di giorno con nuvole e una città pastello.
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Svg, { Circle, Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Ellipse, G, Rect } from 'react-native-svg';
 import { createRng } from '../../game/rng';
+
+const BUILDING = ['#F7D9C4', '#CFE0F7', '#F9E7B5', '#D8F0DC', '#E9DAF7', '#FFFFFF'];
 
 export function SkylineStrip({ width = 400, height = 124 }) {
   const shapes = useMemo(() => {
@@ -12,16 +14,18 @@ export function SkylineStrip({ width = 400, height = 124 }) {
     let x = -10;
     let i = 0;
     while (x < width + 10) {
-      const bw = 26 + rnd() * 44;
-      const bh = height * (0.35 + rnd() * 0.6);
-      out.push(<Rect key={`b${i}`} x={x} y={height - bh} width={bw} height={bh} fill="#141A2E" />);
-      // finestre accese
-      for (let wy = height - bh + 8; wy < height - 8; wy += 11) {
-        for (let wx = x + 5; wx < x + bw - 6; wx += 9) {
-          if (rnd() > 0.78) out.push(<Rect key={`w${i}-${wx}-${wy}`} x={wx} y={wy} width={4} height={5} fill="#F5C451" opacity={0.25 + rnd() * 0.4} />);
+      const bw = 34 + rnd() * 40;
+      const bh = height * (0.4 + rnd() * 0.55);
+      const top = height - bh;
+      const color = BUILDING[Math.floor(rnd() * BUILDING.length)];
+      out.push(<Rect key={`b${i}`} x={x} y={top} width={bw} height={bh} rx={4} fill={color} stroke="#B9C7DA" strokeWidth={1.5} />);
+      out.push(<Rect key={`r${i}`} x={x - 2} y={top - 4} width={bw + 4} height={7} rx={3} fill="#AFC0D8" />);
+      for (let wy = top + 10; wy < height - 10; wy += 14) {
+        for (let wx = x + 7; wx < x + bw - 10; wx += 12) {
+          out.push(<Rect key={`w${i}-${wx}-${wy}`} x={wx} y={wy} width={7} height={8} rx={1.5} fill="#8FB8E8" opacity={0.75} />);
         }
       }
-      x += bw + 2;
+      x += bw + 6;
       i += 1;
     }
     return out;
@@ -33,27 +37,25 @@ export function SkylineStrip({ width = 400, height = 124 }) {
   );
 }
 
-function Backdrop({ skyline = false, width = 430 }) {
-  const stars = useMemo(() => {
-    const rnd = createRng(7).next;
-    return Array.from({ length: 40 }, (_, i) => (
-      <Circle key={i} cx={rnd() * width} cy={rnd() * 380} r={0.6 + rnd() * 1.2} fill="#FFFFFF" opacity={0.15 + rnd() * 0.45} />
-    ));
-  }, [width]);
+function Cloud({ x, y, s }) {
+  return (
+    <G opacity={0.9}>
+      <Ellipse cx={x} cy={y} rx={30 * s} ry={14 * s} fill="#FFFFFF" />
+      <Ellipse cx={x - 20 * s} cy={y + 4 * s} rx={18 * s} ry={10 * s} fill="#FFFFFF" />
+      <Ellipse cx={x + 22 * s} cy={y + 3 * s} rx={20 * s} ry={11 * s} fill="#FFFFFF" />
+    </G>
+  );
+}
+
+function Backdrop({ width = 430 }) {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <LinearGradient colors={['#1D2350', '#121733', '#0B0E17']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
-      <Svg width={width} height={420} style={{ position: 'absolute', top: 0, left: 0 }}>
-        <Defs>
-          <RadialGradient id="halo" cx="0.5" cy="0.1" r="0.6">
-            <Stop offset="0" stopColor="#F5C451" stopOpacity="0.22" />
-            <Stop offset="1" stopColor="#F5C451" stopOpacity="0" />
-          </RadialGradient>
-        </Defs>
-        <Rect x={0} y={0} width={width} height={420} fill="url(#halo)" />
-        {stars}
+      <LinearGradient colors={['#8FD0FF', '#C6E6FF', '#E4EEF7']} locations={[0, 0.35, 0.7]} style={StyleSheet.absoluteFill} />
+      <Svg width={width} height={260} style={{ position: 'absolute', top: 0, left: 0 }}>
+        <Cloud x={width * 0.18} y={70} s={1} />
+        <Cloud x={width * 0.78} y={42} s={0.8} />
+        <Cloud x={width * 0.6} y={150} s={0.6} />
       </Svg>
-      {skyline ? <SkylineStrip width={width} /> : null}
     </View>
   );
 }

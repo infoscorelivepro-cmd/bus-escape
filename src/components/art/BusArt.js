@@ -23,7 +23,7 @@ function Canonical({ a, b, cells, body, dark, id, showArrow }) {
   const roofTop = a * 0.42;
   const roofBottom = b - a * 0.2;
   const seg = (roofBottom - roofTop) / cells;
-  const arrow = a * 0.2;
+  const arrow = a * 0.24;
   const cx = a / 2;
   const cy = roofTop + (roofBottom - roofTop) / 2;
 
@@ -77,11 +77,12 @@ function Canonical({ a, b, cells, body, dark, id, showArrow }) {
       <Rect x={a * 0.1} y={a * 0.36} width={a * 0.06} height={b - a * 0.7} rx={a * 0.03} fill="#fff" opacity={0.22} />
       {showArrow ? (
         <G>
-          <Circle cx={cx} cy={cy + a * 0.02} r={a * 0.27} fill="#000" opacity={0.18} />
-          <Circle cx={cx} cy={cy} r={a * 0.27} fill="#FFFFFF" />
           <Path
-            d={`M ${cx} ${cy - arrow} L ${cx + arrow * 0.95} ${cy + arrow * 0.55} L ${cx} ${cy + arrow * 0.15} L ${cx - arrow * 0.95} ${cy + arrow * 0.55} Z`}
-            fill={dark}
+            d={`M ${cx} ${cy - arrow * 1.25} L ${cx + arrow * 1.05} ${cy - arrow * 0.1} L ${cx + arrow * 0.38} ${cy - arrow * 0.1} L ${cx + arrow * 0.38} ${cy + arrow * 1.15} L ${cx - arrow * 0.38} ${cy + arrow * 1.15} L ${cx - arrow * 0.38} ${cy - arrow * 0.1} L ${cx - arrow * 1.05} ${cy - arrow * 0.1} Z`}
+            fill="#FFFFFF"
+            stroke={dark}
+            strokeWidth={a * 0.035}
+            strokeLinejoin="round"
           />
         </G>
       ) : null}

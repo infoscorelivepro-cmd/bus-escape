@@ -94,8 +94,8 @@ export default function HomeScreen({ save, onPlay, onShop, onSettings, onRemoveA
           <GoldButton title={t('play')} subtitle={`${t('level')} ${save.level}`} onPress={onPlay} style={styles.play} />
         </Animated.View>
         <View style={styles.row}>
-          <GoldButton small variant="dark" icon={<CartIcon />} title={t('shop')} onPress={onShop} style={styles.flex} />
-          <GoldButton small variant="dark" icon={<GearIcon />} title={t('settings')} onPress={onSettings} style={styles.flex} />
+          <GoldButton small variant="dark" icon={<CartIcon color={C.ink} />} title={t('shop')} onPress={onShop} style={styles.flex} />
+          <GoldButton small variant="dark" icon={<GearIcon color={C.ink} />} title={t('settings')} onPress={onSettings} style={styles.flex} />
         </View>
         {save.noAds ? (
           <Text style={styles.noAds}>{t('noAdsActive')}</Text>
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg, overflow: 'hidden' },
   topRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, paddingHorizontal: 14, paddingTop: 10 },
   titleBox: { alignItems: 'center', marginTop: 6 },
-  titleSmall: { color: C.text, fontSize: 24, fontWeight: '900', letterSpacing: 16, marginLeft: 16 },
+  titleSmall: { color: C.ink, fontSize: 24, fontWeight: '900', letterSpacing: 16, marginLeft: 16 },
   title: {
     color: C.gold,
     fontSize: 62,
@@ -129,10 +129,10 @@ const styles = StyleSheet.create({
   },
   hero: { height: 236, marginTop: 0 },
   skylineBox: { position: 'absolute', left: 0, right: 0, top: -14, height: 124, overflow: 'hidden' },
-  road: { position: 'absolute', left: 0, right: 0, backgroundColor: '#272C3B' },
-  curbTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 4, backgroundColor: '#4A5269' },
-  curbBottom: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 4, backgroundColor: '#4A5269' },
-  dash: { position: 'absolute', width: 22, height: 4, borderRadius: 2, backgroundColor: 'rgba(245,196,81,0.7)' },
+  road: { position: 'absolute', left: 0, right: 0, backgroundColor: '#5A6378' },
+  curbTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 5, backgroundColor: '#C9D3E0' },
+  curbBottom: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 5, backgroundColor: '#C9D3E0' },
+  dash: { position: 'absolute', width: 22, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.8)' },
   tagline: { color: C.sub, textAlign: 'center', fontSize: 15, marginTop: 6 },
   center: { flex: 1, justifyContent: 'center', paddingHorizontal: 28, maxHeight: 300 },
   play: { alignSelf: 'stretch' },

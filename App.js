@@ -99,11 +99,10 @@ export default function App() {
     return true;
   };
 
-  const onWin = (levelNumber, movesLeft) => {
-    const bonus = movesLeft * REWARDS.perMoveLeft;
+  const onWin = (levelNumber, stars) => {
+    const bonus = stars * REWARDS.perStar;
     const coins = REWARDS.levelCoins + bonus;
     const gems = levelNumber % REWARDS.gemEveryNLevels === 0 ? 1 : 0;
-    const stars = movesLeft >= 3 ? 3 : movesLeft >= 1 ? 2 : 1;
     update((s) => ({
       ...s,
       coins: s.coins + coins,
@@ -171,7 +170,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.root} edges={['top', 'bottom']}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         {screen === 'home' ? (
           <HomeScreen
             save={save}
@@ -210,7 +209,7 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: C.bg },
+  root: { flex: 1, backgroundColor: '#8FD0FF' },
   toast: {
     position: 'absolute',
     bottom: 110,
@@ -223,5 +222,5 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     maxWidth: '86%',
   },
-  toastText: { color: C.text, fontWeight: '700', textAlign: 'center' },
+  toastText: { color: '#FFFFFF', fontWeight: '700', textAlign: 'center' },
 });
